@@ -1,0 +1,78 @@
+RQ1  RMSE vs current RUL (mean, 95% CI over seeds)
+                                 mean  ci95
+subset model      impairment               
+FD001  hgb        clean         15.41  0.00
+                  delay_m3      15.90  0.00
+                  ge_20         16.23  0.12
+                  ge_20_delay1  16.27  0.52
+                  iid_20        15.63  0.12
+       rf         clean         14.22  0.00
+                  delay_m3      14.74  0.16
+                  ge_20         15.21  0.20
+                  ge_20_delay1  15.27  0.49
+                  iid_20        14.59  0.04
+       rf+aug     clean         14.53  0.00
+                  delay_m3      15.06  0.18
+                  ge_20         15.27  0.24
+                  ge_20_delay1  15.29  0.61
+                  iid_20        14.72  0.01
+       rf_gap+aug clean         14.45  0.00
+                  delay_m3      14.99  0.16
+                  ge_20         15.25  0.25
+                  ge_20_delay1  15.19  0.53
+                  iid_20        14.65  0.01
+
+RQ2  clean RMSE per model
+subset  model     
+FD001   hgb           15.41
+        rf            14.22
+        rf+aug        14.53
+        rf_gap+aug    14.45
+
+RQ2  alert quality of the plain threshold policy
+                                cost  missed_rate  fa_per_engine    f1
+subset model      impairment                                          
+FD001  hgb        clean         1.60         0.10           0.60  0.78
+                  delay_m3      1.30         0.10           0.30  0.76
+                  ge_20         1.65         0.12           0.40  0.76
+                  ge_20_delay1  1.30         0.10           0.30  0.75
+                  iid_20        1.35         0.10           0.35  0.79
+       rf         clean         1.20         0.10           0.20  0.79
+                  delay_m3      1.20         0.10           0.20  0.78
+                  ge_20         1.45         0.12           0.20  0.76
+                  ge_20_delay1  1.18         0.10           0.18  0.75
+                  iid_20        1.27         0.10           0.28  0.79
+       rf+aug     clean         1.35         0.10           0.35  0.80
+                  delay_m3      1.15         0.10           0.15  0.78
+                  ge_20         1.55         0.12           0.30  0.78
+                  ge_20_delay1  1.10         0.10           0.10  0.77
+                  iid_20        1.32         0.10           0.32  0.80
+       rf_gap+aug clean         1.25         0.10           0.25  0.79
+                  delay_m3      1.17         0.10           0.18  0.77
+                  ge_20         1.50         0.12           0.25  0.76
+                  ge_20_delay1  1.15         0.10           0.15  0.76
+                  iid_20        1.27         0.10           0.28  0.78
+
+RQ3  policies (mean over models and seeds)
+                                     missed_rate  fa_per_engine  lead_mean     f1  stale_frac   cost
+subset impairment   policy                                                                          
+FD001  clean        age_adjusted           0.100          0.350     29.166  0.792       0.000  1.350
+                    persistence            0.125          0.225     26.264  0.761       0.000  1.475
+                    staleness_aware        0.100          0.350     29.166  0.792       0.000  1.350
+                    threshold              0.100          0.350     29.166  0.792       0.000  1.350
+       delay_m3     age_adjusted           0.100          0.312     30.062  0.797       0.000  1.312
+                    persistence            0.181          0.075     21.373  0.696       0.000  1.888
+                    staleness_aware        0.094          0.362     30.226  0.801       0.000  1.300
+                    threshold              0.100          0.206     28.438  0.777       0.000  1.206
+       ge_20        age_adjusted           0.100          0.312     28.084  0.771       0.000  1.312
+                    persistence            0.138          0.156     24.171  0.717       0.000  1.531
+                    staleness_aware        0.094          0.450     28.399  0.761       0.004  1.388
+                    threshold              0.125          0.288     27.542  0.762       0.000  1.538
+       ge_20_delay1 age_adjusted           0.100          0.300     27.792  0.767       0.000  1.300
+                    persistence            0.144          0.106     22.002  0.698       0.000  1.544
+                    staleness_aware        0.075          0.456     28.246  0.762       0.002  1.206
+                    threshold              0.100          0.181     25.837  0.759       0.000  1.181
+       iid_20       age_adjusted           0.100          0.344     29.831  0.791       0.000  1.344
+                    persistence            0.131          0.169     25.507  0.750       0.000  1.481
+                    staleness_aware        0.100          0.344     29.956  0.792       0.000  1.344
+                    threshold              0.100          0.306     29.636  0.788       0.000  1.306
